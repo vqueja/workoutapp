@@ -1,0 +1,41 @@
+.app-container {
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    background-color: #f0f2f5;
+}
+
+header {
+    background: #ffffff;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #333;
+    }
+
+    nav {
+        display: flex;
+        gap: 1.5rem;
+
+        a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.2s;
+
+            &:hover,
+            &.active {
+                color: #007bff;
+            }
+        }
+    }
+}
+
+main {
+    padding: 2rem;
+}

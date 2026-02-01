@@ -1,0 +1,19 @@
+<div class="fasting-container">
+    <h2>Fasting Tracker</h2>
+
+    <div class="input-group">
+        <label for="start-time">Start Time</label>
+        <input type="time" id="start-time" [ngModel]="startTime()" (ngModelChange)="onStartTimeChange($event)">
+    </div>
+
+    <div class="info-card">
+        <div class="info-item">
+            <span class="label">Duration</span>
+            <span class="value">{{ duration() }} Hours</span>
+        </div>
+        <div class="info-item">
+            <span class="label">End Time</span>
+            <span class="value highlight">{{ endTime() }}</span>
+        </div>
+    </div>
+</div>

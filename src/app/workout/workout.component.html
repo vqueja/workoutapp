@@ -1,0 +1,93 @@
+<div class="workout-container">
+    <h2>Weekly Workout Plan</h2>
+
+    <div class="week-grid">
+        @for (dayPlan of weeklyPlan(); track dayPlan.day) {
+        <mat-card class="day-card" [class.rest-day]="dayPlan.type === 'REST'"
+            [class.workout-day]="dayPlan.type === 'WORKOUT'">
+            <mat-card-header>
+                <mat-card-title>{{ dayPlan.day }}</mat-card-title>
+            </mat-card-header>
+
+            <mat-card-content>
+                <div class="day-content">
+                    @if (isEditing(dayPlan.day)) {
+                    <!-- Edit Mode -->
+                    <div class="edit-mode">
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Primary Focus</mat-label>
+                            <mat-select [value]="getTempBodyPart(dayPlan.day, 0)"
+                                (selectionChange)="onBodyPartChange(dayPlan.day, 0, $event)">
+                                @for (workout of availableWorkouts(); track workout.bodyPart) {
+                                <mat-option [value]="workout.bodyPart">{{ workout.bodyPart }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="full-width">
+                            <mat-label>Secondary Focus (Optional)</mat-label>
+                            <mat-select [value]="getTempBodyPart(dayPlan.day, 1)"
+                                (selectionChange)="onBodyPartChange(dayPlan.day, 1, $event)">
+                                <mat-option value="">None</mat-option>
+                                @for (workout of availableWorkouts(); track workout.bodyPart) {
+                                <mat-option [value]="workout.bodyPart">{{ workout.bodyPart }}</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        @if (getTempBodyParts(dayPlan.day).length > 0) {
+                        <div class="exercises-list">
+                            <label class="exercises-label">Select Exercises:</label>
+                            @for (exercise of getAvailableExercises(getTempBodyParts(dayPlan.day)); track exercise) {
+                            <div class="checkbox-item">
+                                <mat-checkbox [checked]="isExerciseSelected(dayPlan.day, exercise)"
+                                    (change)="toggleExercise(dayPlan.day, exercise, $event)">
+                                    {{ exercise }}
+                                </mat-checkbox>
+                            </div>
+                            }
+                        </div>
+                        }
+                    </div>
+                    } @else {
+                    <!-- View Mode -->
+                    @if (dayPlan.type === 'REST') {
+                    <div class="rest-view">
+                        <div class="rest-badge">REST DAY</div>
+                    </div>
+                    } @else {
+                    <div class="workout-view">
+                        @if (dayPlan.selectedBodyParts && dayPlan.selectedBodyParts.length > 0) {
+                        <div class="selected-workout">
+                            <h3>{{ dayPlan.selectedBodyParts.join(' + ') }}</h3>
+                            <ul>
+                                @for (exercise of dayPlan.selectedExercises; track exercise) {
+                                <li>{{ exercise }}</li>
+                                }
+                            </ul>
+                        </div>
+                        }
+                    </div>
+                    }
+                    }
+                </div>
+            </mat-card-content>
+
+            <mat-card-actions>
+                @if (isEditing(dayPlan.day)) {
+                <button mat-flat-button color="primary" (click)="saveEditing(dayPlan.day)">Save</button>
+                <button mat-button (click)="cancelEditing(dayPlan.day)">Cancel</button>
+                } @else {
+                @if (dayPlan.type === 'REST') {
+                <button mat-stroked-button color="primary" class="full-width" (click)="startEditing(dayPlan.day)">Plan
+                    Workout</button>
+                } @else {
+                <button mat-button color="primary" (click)="startEditing(dayPlan.day)">Edit</button>
+                <button mat-button color="warn" (click)="setToRest(dayPlan.day)">Set to Rest</button>
+                }
+                }
+            </mat-card-actions>
+        </mat-card>
+        }
+    </div>
+</div>

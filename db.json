@@ -1,0 +1,89 @@
+{
+  "weeklyPlan": [
+    {
+      "id": "Sunday",
+      "day": "Sunday",
+      "type": "REST",
+      "selectedBodyParts": [
+        "Chest",
+        "Arms - Biceps"
+      ],
+      "selectedExercises": [
+        "Chest Fly",
+        "Incline Dumbbell Press",
+        "Cable Crossover",
+        "Hammer Curls",
+        "Preacher Curls",
+        "Bicep Curls"
+      ]
+    },
+    {
+      "id": "Monday",
+      "day": "Monday",
+      "type": "WORKOUT",
+      "selectedBodyParts": [
+        "Chest",
+        "Arms - Biceps"
+      ],
+      "selectedExercises": [
+        "Incline Dumbbell Press",
+        "Chest Fly",
+        "Cable Crossover",
+        "Bicep Curls",
+        "Preacher Curls",
+        "Hammer Curls"
+      ]
+    },
+    {
+      "id": "Tuesday",
+      "day": "Tuesday",
+      "type": "REST"
+    },
+    {
+      "id": "Wednesday",
+      "day": "Wednesday",
+      "type": "WORKOUT",
+      "selectedBodyParts": [
+        "Legs",
+        "Shoulders"
+      ],
+      "selectedExercises": [
+        "Shoulder Press",
+        "Lateral Raises",
+        "Front Raises",
+        "Squats",
+        "Leg Press",
+        "Leg Extensions",
+        "Calf Raises"
+      ]
+    },
+    {
+      "id": "Thursday",
+      "day": "Thursday",
+      "type": "REST"
+    },
+    {
+      "id": "Friday",
+      "day": "Friday",
+      "type": "WORKOUT",
+      "selectedBodyParts": [
+        "Back",
+        "Arms - Triceps"
+      ],
+      "selectedExercises": [
+        "Tricep Pushdown",
+        "Lat Pulldown",
+        "Seated Cable Row",
+        "Pull-Ups",
+        "Cable Tricep Extension",
+        "Kanta Tricep Extension",
+        "Seated Machine Row"
+      ]
+    },
+    {
+      "id": "Saturday",
+      "day": "Saturday",
+      "type": "REST"
+    }
+  ]
+}
